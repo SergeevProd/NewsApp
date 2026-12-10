@@ -1,0 +1,103 @@
+package com.sergeev.news.di
+
+import android.content.Context
+import androidx.room.Room
+import androidx.work.WorkManager
+import com.sergeev.news.data.local.DataBase
+import com.sergeev.news.data.local.NewsDao
+import com.sergeev.news.data.remote.NewsApiService
+import com.sergeev.news.data.repository.NewsRepositoryImpl
+import com.sergeev.news.data.repository.SettingsRepositoryImpl
+import com.sergeev.news.domain.repository.NewsRepository
+import com.sergeev.news.domain.repository.SettingsRepository
+import dagger.Binds
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import retrofit2.Converter
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import retrofit2.create
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+interface DataModule {
+
+    @Binds
+    @Singleton
+    fun bindSettingsRepository(
+        impl: SettingsRepositoryImpl
+    ): SettingsRepository
+
+    @Binds
+    @Singleton
+    fun bindRepository(
+        impl: NewsRepositoryImpl
+    ): NewsRepository
+
+    companion object {
+
+        @Provides
+        @Singleton
+        fun provideWorker(
+            @ApplicationContext context: Context
+        ) : WorkManager = WorkManager.getInstance(context)
+
+        @Provides
+        @Singleton
+        fun provideJson(): Json {
+            return Json {
+                ignoreUnknownKeys = true
+                coerceInputValues = true
+            }
+        }
+
+        @Provides
+        @Singleton
+        fun provideConverter(
+            json: Json
+        ): Converter.Factory {
+            return json.asConverterFactory("application/json".toMediaType())
+        }
+
+        @Provides
+        @Singleton
+        fun provideRetrofit(
+            converter: Converter.Factory
+        ): Retrofit {
+            return Retrofit.Builder()
+                .baseUrl("https://newsapi.org/")
+                .addConverterFactory(converter)
+                .build()
+        }
+
+        @Provides
+        @Singleton
+        fun provideApiService(
+            retrofit: Retrofit
+        ): NewsApiService {
+            return retrofit.create()
+        }
+
+        @Provides
+        @Singleton
+        fun provideNewsDataBse(
+            @ApplicationContext context: Context
+        ): DataBase {
+            return Room.databaseBuilder(
+                context = context,
+                klass = DataBase::class.java,
+                name = "news.db"
+            ).fallbackToDestructiveMigration(true).build()
+        }
+
+        @Provides
+        @Singleton
+        fun provideNewsDao(dataBase: DataBase): NewsDao = dataBase.getDao()
+    }
+}

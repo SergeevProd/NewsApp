@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">News</string>
+    <string name="my_news">My news</string>
+    <string name="update_subscriptions">Update subscriptions</string>
+    <string name="clear_subscriptions">Clear subscriptions</string>
+    <string name="setting">Setting</string>
+    <string name="clear_subscription">Clear subscription</string>
+    <string name="what_are_you_interested_in">What are you interested in?</string>
+    <string name="icon_add">Icon add</string>
+    <string name="add_topic_button">Add topic button</string>
+    <string name="subscriptions">Subscriptions (%1$d)</string>
+    <string name="no_subscriptions">No subscriptions</string>
+    <string name="read_article">Read article</string>
+    <string name="read">Read</string>
+    <string name="share">Share</string>
+    <string name="share_icon">Share icon</string>
+    <string name="share_button">Share</string>
+    <string name="no_articles_for_selected_subscriptions">No articles for selected subscriptions</string>
+    <string name="articles">Articles (%1$d)</string>
+    <string name="news_articles">news_articles</string>
+    <string name="new_articles">New Articles</string>
+    <string name="update">Update %1$d. %2$s</string>
+</resources>
