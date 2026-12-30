@@ -64,6 +64,7 @@ fun SubscriptionScreen(
     onNavigationToSetting: () -> Unit,
     viewModel: SubscriptionViewModel = hiltViewModel()
 ) {
+    val state by viewModel.state.collectAsState()
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
@@ -78,7 +79,6 @@ fun SubscriptionScreen(
             )
         }
     ) { innerPadding ->
-        val state by viewModel.state.collectAsState()
         LazyColumn(
             modifier = Modifier.fillMaxWidth(),
             contentPadding = innerPadding

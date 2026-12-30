@@ -11,7 +11,6 @@ import javax.inject.Singleton
 @Singleton
 class AppStartupManager @Inject constructor(
     private val startRefreshDataUseCase: StartRefreshDataUseCase,
-    private val updateArticleForAllSubscriptionsUseCase: UpdateArticleForAllSubscriptionsUseCase
 ) {
     fun startRefreshData() {
         val scope = CoroutineScope(Dispatchers.IO)

@@ -1,7 +1,5 @@
 package com.sergeev.news.domain.entity
 
-import android.app.Notification
-
 data class Settings(
     val language: Language,
     val interval: Interval,
@@ -9,7 +7,7 @@ data class Settings(
     val wifiOnly: Boolean
 ) {
     companion object {
-        val DEFAULT_LANGUAGE = Language.RUSSIAN
+        val DEFAULT_LANGUAGE = Language.ENGLISH
         val DEFAULT_INTERVAL = Interval.MIN_15
         const val DEFAULT_NOTIFICATIONS_ENABLED = true
         const val DEFAULT_WIFI_ONLY = true
